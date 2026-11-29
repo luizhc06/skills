@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills do Luiz para Claude Code e Codex, organizadas por área",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -27,6 +27,29 @@
         "./skills/gh-fix-ci",
         "./skills/git-pr-fluxo",
         "./skills/github-profile-readme"
+      ]
+    },
+    {
+      "name": "desenvolvimento",
+      "description": "Orquestrar agentes, mudar banco sem perder dado, datas e fuso, conferir tela sem abrir janela",
+      "source": "./desenvolvimento",
+      "strict": false,
+      "skills": [
+        "./skills/banco-mudanca-segura",
+        "./skills/conferir-tela-headless",
+        "./skills/datas-e-fuso",
+        "./skills/orquestrar-agentes"
+      ]
+    },
+    {
+      "name": "design",
+      "description": "Interface enxuta, gráficos e dados, arte ASCII animada em canvas",
+      "source": "./design",
+      "strict": false,
+      "skills": [
+        "./skills/ascii-canvas",
+        "./skills/graficos-dados",
+        "./skills/interface-enxuta"
       ]
     },
     {

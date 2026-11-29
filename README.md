@@ -9,7 +9,7 @@
   <a href="https://agentskills.io/specification"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-7224FB?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDNoOGw0IDR2MTRINnoiLz48cGF0aCBkPSJNOSAxMmg2TTkgMTZoNiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
 </p>
 <p align="center">
-  <img alt="24 skills" src="https://img.shields.io/badge/skills-24-7224FB?style=for-the-badge&labelColor=030308">
+  <img alt="31 skills" src="https://img.shields.io/badge/skills-31-7224FB?style=for-the-badge&labelColor=030308">
   <a href="SEGURANCA.md"><img alt="Auditado" src="https://img.shields.io/badge/seguran%C3%A7a-auditado-D075EF?style=for-the-badge&labelColor=030308"></a>
   <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-B895FF?style=for-the-badge&labelColor=030308"></a>
 </p>
@@ -18,6 +18,8 @@
   <a href="#instalar">Instalar</a> ·
   <a href="#escrita">Escrita</a> ·
   <a href="#git-e-github">Git</a> ·
+  <a href="#desenvolvimento">Dev</a> ·
+  <a href="#design-e-gráficos">Design</a> ·
   <a href="#web">Web</a> ·
   <a href="#laravel-e-fiscal">Fiscal</a> ·
   <a href="#mobile">Mobile</a> ·
@@ -42,9 +44,11 @@ auditado: origem, licença, scripts e instruções ([SEGURANCA.md](SEGURANCA.md)
 /plugin install infra@luizhc06-skills
 ```
 
-Troque `infra` pela área: `escrita`, `git-github`, `web`, `laravel-fiscal`,
-`mobile`, `python-bots`, `infra`, `linux`, `obsidian`. Testado: os 9 plugins
-instalam e as 24 skills aparecem (`claude plugin details <área>@luizhc06-skills`).
+Troque `infra` pela área: `escrita`, `git-github`, `desenvolvimento`, `design`,
+`web`, `laravel-fiscal`, `mobile`, `python-bots`, `infra`, `linux`, `obsidian`.
+Testado: os 9 plugins da primeira leva instalam e as 24 skills deles aparecem
+(`claude plugin details <área>@luizhc06-skills`). `desenvolvimento` e `design`
+passaram no `claude plugin validate`; a instalação real deles ainda não foi testada.
 
 **Codex** (Linux/macOS; no Windows veja o [passo a passo](chatgpt/instrucoes-chatgpt.md#3-codex-cli-ide-app)):
 
@@ -86,6 +90,29 @@ pasta; o link aponta para o commit copiado.
 | [github-profile-readme](git-github/skills/github-profile-readme) | README de perfil: o que o GitHub aceita, tema claro/escuro, seção dinâmica com Actions | própria | MIT |
 | [gh-address-comments](git-github/skills/gh-address-comments) | Lê e resolve comentários de revisão da PR com `gh` | [openai/skills](https://github.com/openai/skills/tree/49f948f/skills/.curated/gh-address-comments) | Apache-2.0 |
 | [gh-fix-ci](git-github/skills/gh-fix-ci) | Investiga check do GitHub Actions que falhou e propõe correção | [openai/skills](https://github.com/openai/skills/tree/49f948f/skills/.curated/gh-fix-ci) | Apache-2.0 |
+
+### Desenvolvimento
+
+![Agentes][b-agentes] ![MariaDB][b-mariadb] ![MySQL][b-mysql] ![PHP][b-php] ![JavaScript][b-js] ![Chrome][b-chrome]
+
+| Skill | O que faz | Origem | Licença |
+|-------|-----------|--------|---------|
+| [orquestrar-agentes](desenvolvimento/skills/orquestrar-agentes) | Um orquestrador no modelo mais forte e agentes baratos em paralelo: quem faz o quê, pedido fechado, opinião cruzada entre famílias, relatório de agente como hipótese | própria | MIT |
+| [banco-mudanca-segura](desenvolvimento/skills/banco-mudanca-segura) | MariaDB/MySQL em produção: só mudança aditiva, `ALGORITHM`/`LOCK` para o banco recusar a mudança que travaria a tabela, `UPDATE` em massa com cópia dentro da transação, migrations do Laravel | própria | MIT |
+| [datas-e-fuso](desenvolvimento/skills/datas-e-fuso) | Guardar em UTC, horário sem offset de webhook, `America/Sao_Paulo`, `DATETIME` x `TIMESTAMP`, armadilhas de `strtotime` e `new Date`, dia de negócio no fuso local | própria | MIT |
+| [conferir-tela-headless](desenvolvimento/skills/conferir-tela-headless) | Foto da página em tamanho de computador e de celular com o Chrome sem janela, HTML depois dos scripts, o que olhar na foto | própria | MIT |
+
+### Design e gráficos
+
+![Canvas][b-canvas] ![SVG][b-svg] ![Acessibilidade][b-a11y]
+
+| Skill | O que faz | Origem | Licença |
+|-------|-----------|--------|---------|
+| [interface-enxuta](design/skills/interface-enxuta) | Tela que se entende sem ajuda: texto antes de etiqueta, uma cor de destaque, sem cara de feito por máquina, público mais velho, os cinco estados, checagem final | própria | MIT |
+| [graficos-dados](design/skills/graficos-dados) | Forma do gráfico pela tarefa, título que conclui, cor por série, um eixo só, impressão em preto e branco com hachura, barra em SVG sem biblioteca | própria | MIT |
+| [ascii-canvas](design/skills/ascii-canvas) | Arte ASCII animada sem pesar: grade em pixel físico, atlas de glifos, camada parada, viva e de sprites, como medir o quadro | própria | MIT |
+
+O visual de marca da Insurge fica em [Web](#web) (`design-holografico-insurge`).
 
 ### Web
 
@@ -167,7 +194,8 @@ pasta; o link aponta para o commit copiado.
 ## Recomendadas e segurança
 
 Usamos também, instaladas direto da fonte e auditadas no commit indicado:
-Anthropic Skills, superpowers, Matt Pocock (`grill-me`, `tdd`,
+Anthropic Skills (inclusive as de design: `frontend-design`, `canvas-design`,
+`algorithmic-art`, `theme-factory`), superpowers, Matt Pocock (`grill-me`, `tdd`,
 `git-guardrails`), ponytail, impeccable, Cloudflare, Laravel, OWASP e as skills
 defensivas da Trail of Bits. Detalhes, o que evitamos (como `find-skills`) e o
 checklist para skill nova: **[SEGURANCA.md](SEGURANCA.md)**.
@@ -190,7 +218,7 @@ claude plugin validate .               # valida o marketplace
 [b-chatgpt]: https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTZ2MTFIOWwtNSA0eiIvPjxwYXRoIGQ9Ik04IDEwaDhNOCAxM2g1Ii8%2BPC9zdmc%2B&logoColor=white
 [b-codex]: https://img.shields.io/badge/Codex-4B5563?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNNyA5bDMgMy0zIDNNMTMgMTVoNCIvPjwvc3ZnPg%3D%3D&logoColor=white
 [b-agentskills]: https://img.shields.io/badge/Agent%20Skills-7224FB?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDNoOGw0IDR2MTRINnoiLz48cGF0aCBkPSJNOSAxMmg2TTkgMTZoNiIvPjwvc3ZnPg%3D%3D&logoColor=white
-[b-total]: https://img.shields.io/badge/skills-24-7224FB?style=for-the-badge&labelColor=030308
+[b-total]: https://img.shields.io/badge/skills-31-7224FB?style=for-the-badge&labelColor=030308
 [b-auditado]: https://img.shields.io/badge/seguran%C3%A7a-auditado-D075EF?style=for-the-badge&labelColor=030308
 [b-licenca]: https://img.shields.io/badge/licen%C3%A7a-MIT-B895FF?style=for-the-badge&labelColor=030308
 [b-markdown]: https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white
@@ -198,6 +226,14 @@ claude plugin validate .               # valida o marketplace
 [b-git]: https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white
 [b-github]: https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white
 [b-actions]: https://img.shields.io/badge/Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white
+[b-agentes]: https://img.shields.io/badge/Agentes-7224FB?style=for-the-badge&labelColor=030308
+[b-mariadb]: https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white
+[b-mysql]: https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white
+[b-js]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
+[b-chrome]: https://img.shields.io/badge/Chrome%20headless-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white
+[b-canvas]: https://img.shields.io/badge/Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white
+[b-svg]: https://img.shields.io/badge/SVG-FFB13B?style=for-the-badge&logo=svg&logoColor=black
+[b-a11y]: https://img.shields.io/badge/Acessibilidade-D075EF?style=for-the-badge&labelColor=030308
 [b-astro]: https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white
 [b-cloudflare]: https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white
 [b-php]: https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white
