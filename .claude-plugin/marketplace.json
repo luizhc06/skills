@@ -1,0 +1,108 @@
+{
+  "name": "luizhc06-skills",
+  "owner": {
+    "name": "luizhc06"
+  },
+  "metadata": {
+    "description": "Skills do Luiz para Claude Code e Codex, organizadas por área",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "escrita",
+      "description": "Escrita em português do Brasil no estilo da Insurge",
+      "source": "./escrita",
+      "strict": false,
+      "skills": [
+        "./skills/escrita-ptbr"
+      ]
+    },
+    {
+      "name": "git-github",
+      "description": "Git, PRs, CI e README de perfil no GitHub",
+      "source": "./git-github",
+      "strict": false,
+      "skills": [
+        "./skills/gh-address-comments",
+        "./skills/gh-fix-ci",
+        "./skills/git-pr-fluxo",
+        "./skills/github-profile-readme"
+      ]
+    },
+    {
+      "name": "web",
+      "description": "Astro, deploy (Cloudflare e hospedagem PHP) e o visual holográfico da Insurge",
+      "source": "./web",
+      "strict": false,
+      "skills": [
+        "./skills/astro-best-practices",
+        "./skills/astro-deploy",
+        "./skills/content-collection",
+        "./skills/design-holografico-insurge"
+      ]
+    },
+    {
+      "name": "laravel-fiscal",
+      "description": "Documentos fiscais brasileiros (NF-e, CT-e, CNPJ) em PHP/Laravel",
+      "source": "./laravel-fiscal",
+      "strict": false,
+      "skills": [
+        "./skills/fiscal-br-nfe-cte"
+      ]
+    },
+    {
+      "name": "mobile",
+      "description": "Flutter e Dart (skills oficiais do time Flutter)",
+      "source": "./mobile",
+      "strict": false,
+      "skills": [
+        "./skills/dart-resolve-package-conflicts",
+        "./skills/dart-run-static-analysis",
+        "./skills/flutter-add-widget-test",
+        "./skills/flutter-apply-architecture-best-practices",
+        "./skills/flutter-fix-layout-issues"
+      ]
+    },
+    {
+      "name": "python-bots",
+      "description": "Bots de Discord em Python e deploy com Docker em VM",
+      "source": "./python-bots",
+      "strict": false,
+      "skills": [
+        "./skills/discord-py-bot",
+        "./skills/docker-vm-deploy"
+      ]
+    },
+    {
+      "name": "infra",
+      "description": "Redes e infraestrutura: Zabbix, Grafana, UniFi, Proxmox, pfSense, FortiGate, OpenVPN, Asterisk, GLPI",
+      "source": "./infra",
+      "strict": false,
+      "skills": [
+        "./skills/infra-redes"
+      ]
+    },
+    {
+      "name": "linux",
+      "description": "CachyOS, niri e Noctalia",
+      "source": "./linux",
+      "strict": false,
+      "skills": [
+        "./skills/cachyos-niri"
+      ]
+    },
+    {
+      "name": "obsidian",
+      "description": "Obsidian: Markdown, Bases, Canvas e CLI (skills oficiais do Obsidian)",
+      "source": "./obsidian",
+      "strict": false,
+      "skills": [
+        "./skills/defuddle",
+        "./skills/json-canvas",
+        "./skills/obsidian-bases",
+        "./skills/obsidian-cli",
+        "./skills/obsidian-markdown"
+      ]
+    }
+  ]
+}
