@@ -24,15 +24,18 @@ O Codex lê o mesmo formato `SKILL.md`.
 
 ```bash
 git clone https://github.com/luizhc06/skills ~/skills
-mkdir -p ~/.codex/skills
-for d in ~/skills/*/skills/*/; do ln -sfn "$d" ~/.codex/skills/$(basename "$d"); done
+mkdir -p ~/.agents/skills
+for d in ~/skills/*/skills/*/; do ln -sfn "$d" ~/.agents/skills/$(basename "$d"); done
 cp ~/skills/chatgpt/AGENTS.md ~/.codex/AGENTS.md
 ```
 
 No Windows (PowerShell), troque o `ln` por cópia:
 
 ```powershell
-Get-ChildItem ~\skills\*\skills\* -Directory | ForEach-Object { Copy-Item $_.FullName "$HOME\.codex\skills\$($_.Name)" -Recurse -Force }
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+Get-ChildItem ~\skills\*\skills\* -Directory | ForEach-Object { Copy-Item $_.FullName "$HOME\.agents\skills\$($_.Name)" -Recurse -Force }
 ```
 
-Abra o Codex e peça `/skills` para conferir a lista.
+A doc do Codex lista `~/.agents/skills` como pasta do usuário (versões mais
+antigas liam `~/.codex/skills`). Se uma skill não aparecer, reinicie o Codex e
+peça `/skills` para conferir a lista.

@@ -93,7 +93,7 @@
     },
     {
       "name": "obsidian",
-      "description": "Obsidian: Markdown, Bases, Canvas e CLI (skills do kepano)",
+      "description": "Obsidian: Markdown, Bases, Canvas e CLI (skills oficiais do Obsidian)",
       "source": "./obsidian",
       "strict": false,
       "skills": [

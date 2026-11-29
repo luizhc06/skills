@@ -8,4 +8,4 @@
 - Multi-WAN: Gateway Groups (tier) + regra com gateway definido; monitore com IP externo confiável.
 - VPN: OpenVPN (assistente + pacote *openvpn-client-export*) ou WireGuard (pacote). IPsec para site a site com FortiGate e afins: fase 1 e 2 precisam bater dos dois lados (criptografia, DH, lifetime, redes).
 - Diagnóstico: Status > System Logs > Firewall (ligue log na regra), Diagnostics > Packet Capture, `pfctl -sr` no shell para ver regras carregadas.
-- Trancou-se fora: console/serial, opção 3 (reset da senha webGUI) ou `pfSsh.php playback enableallowallwan` só como último recurso e desfazendo logo.
+- Trancou-se fora: use o console (teclado e monitor ou serial) e a opção 3 do menu (reset da senha do webGUI) ou a 15 (restaurar uma configuração recente). A opção 4 é reset de fábrica e apaga tudo. Nunca libere a WAN inteira para recuperar acesso.

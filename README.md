@@ -34,7 +34,7 @@ como `~/.claude/CLAUDE.md`.
 
 Veja [`chatgpt/instrucoes-chatgpt.md`](chatgpt/instrucoes-chatgpt.md):
 instruções personalizadas, projetos/GPTs com os `SKILL.md` como conhecimento, e
-instalação no Codex (`~/.codex/skills` + `~/.codex/AGENTS.md`).
+instalação no Codex (`~/.agents/skills` + `~/.codex/AGENTS.md`).
 
 ## O que tem
 
@@ -76,11 +76,11 @@ pasta. O commit indica a versão copiada.
 
 | Skill | O que faz | Origem | Licença |
 |-------|-----------|--------|---------|
-| [flutter-apply-architecture-best-practices](mobile/skills/flutter-apply-architecture-best-practices) | Arquitetura em camadas (UI, lógica, dados) | [flutter/skills](https://github.com/flutter/skills/tree/ff6d472/skills) | BSD-3-Clause |
-| [flutter-add-widget-test](mobile/skills/flutter-add-widget-test) | Teste de widget com `WidgetTester` | flutter/skills | BSD-3-Clause |
-| [flutter-fix-layout-issues](mobile/skills/flutter-fix-layout-issues) | `RenderFlex overflowed`, viewport sem limite | flutter/skills | BSD-3-Clause |
-| [dart-run-static-analysis](mobile/skills/dart-run-static-analysis) | `dart analyze` e `dart fix --apply` | flutter/skills | BSD-3-Clause |
-| [dart-resolve-package-conflicts](mobile/skills/dart-resolve-package-conflicts) | `pub get` com conflito de versão | flutter/skills | BSD-3-Clause |
+| [flutter-apply-architecture-best-practices](mobile/skills/flutter-apply-architecture-best-practices) | Arquitetura em camadas (UI, lógica, dados) | [flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/ff6d472/skills) | BSD-3-Clause |
+| [flutter-add-widget-test](mobile/skills/flutter-add-widget-test) | Teste de widget com `WidgetTester` | flutter/agent-plugins | BSD-3-Clause |
+| [flutter-fix-layout-issues](mobile/skills/flutter-fix-layout-issues) | `RenderFlex overflowed`, viewport sem limite | flutter/agent-plugins | BSD-3-Clause |
+| [dart-run-static-analysis](mobile/skills/dart-run-static-analysis) | `dart analyze` e `dart fix --apply` | flutter/agent-plugins | BSD-3-Clause |
+| [dart-resolve-package-conflicts](mobile/skills/dart-resolve-package-conflicts) | `pub get` com conflito de versão | flutter/agent-plugins | BSD-3-Clause |
 
 ### python-bots
 
@@ -105,11 +105,11 @@ pasta. O commit indica a versão copiada.
 
 | Skill | O que faz | Origem | Licença |
 |-------|-----------|--------|---------|
-| [obsidian-markdown](obsidian/skills/obsidian-markdown) | Wikilinks, embeds, callouts, propriedades | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills/tree/9c9560a/plugins/obsidian/skills) | MIT |
-| [obsidian-bases](obsidian/skills/obsidian-bases) | Arquivos `.base` (visões, filtros, fórmulas) | kepano/obsidian-skills | MIT |
-| [json-canvas](obsidian/skills/json-canvas) | Arquivos `.canvas` | kepano/obsidian-skills | MIT |
-| [obsidian-cli](obsidian/skills/obsidian-cli) | Controlar o cofre pela CLI do Obsidian | kepano/obsidian-skills | MIT |
-| [defuddle](obsidian/skills/defuddle) | Página web para Markdown limpo | kepano/obsidian-skills | MIT |
+| [obsidian-markdown](obsidian/skills/obsidian-markdown) | Wikilinks, embeds, callouts, propriedades | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills/tree/9c9560a/plugins/obsidian/skills) | MIT |
+| [obsidian-bases](obsidian/skills/obsidian-bases) | Arquivos `.base` (visões, filtros, fórmulas) | obsidianmd/obsidian-skills | MIT |
+| [json-canvas](obsidian/skills/json-canvas) | Arquivos `.canvas` | obsidianmd/obsidian-skills | MIT |
+| [obsidian-cli](obsidian/skills/obsidian-cli) | Controlar o cofre pela CLI do Obsidian | obsidianmd/obsidian-skills | MIT |
+| [defuddle](obsidian/skills/defuddle) | Página web para Markdown limpo | obsidianmd/obsidian-skills | MIT |
 
 ### chatgpt
 
@@ -118,17 +118,7 @@ pasta. O commit indica a versão copiada.
 | [AGENTS.md](chatgpt/AGENTS.md) | Regras globais para Codex (`~/.codex/AGENTS.md`), projetos do ChatGPT e Claude Code (`CLAUDE.md`) |
 | [instrucoes-chatgpt.md](chatgpt/instrucoes-chatgpt.md) | Como usar as skills no ChatGPT e instalar no Codex |
 
-## Melhor instalar direto da fonte
+## Recomendadas e segurança
 
-Estas cobrem bem o que falta e se atualizam sozinhas pelo marketplace, então
-não foram copiadas:
-
-| O quê | Como instalar | Cobre |
-|-------|---------------|-------|
-| [obra/superpowers](https://github.com/obra/superpowers) (MIT) | `/plugin marketplace add obra/superpowers` | TDD, debug sistemático, planos, revisão, worktrees |
-| [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) | `/plugin marketplace add anthropics/skills` | docx, xlsx, pptx, pdf, frontend-design, mcp-builder, webapp-testing, skill-creator |
-| [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (Apache-2.0) | já vem no Claude Code | frontend-design, feature-dev, code-simplifier, claude-security |
-| Laravel | `/plugin marketplace add laravel/agent-skills` e [laravel/boost](https://github.com/laravel/boost) (MIT) no projeto | Laravel, Livewire, Pest, guidelines por versão |
-| Cloudflare | `/plugin marketplace add cloudflare/skills` | wrangler, Workers, Durable Objects, Pages |
-| [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | `/plugin marketplace add kepano/obsidian-skills` | a versão mais nova do que está em `obsidian/` |
-| [flutter/skills](https://github.com/flutter/skills) | ver README da fonte | as demais skills de Flutter e Dart |
+O que recomendamos instalar direto da fonte, o que evitamos e o resultado da
+auditoria de segurança de tudo que está aqui: [SEGURANCA.md](SEGURANCA.md).

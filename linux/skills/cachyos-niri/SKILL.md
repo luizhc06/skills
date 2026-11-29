@@ -31,7 +31,7 @@ sudo cachyos-rate-mirrors        # espelhos lentos
 - Log: `journalctl --user -u niri -b` (sessão via systemd) ou a saída do terminal que iniciou.
 
 ```kdl
-spawn-at-startup "qs" "-c" "noctalia-shell"   // confira o comando exato na doc do Noctalia
+spawn-at-startup "qs" "-c" "noctalia-shell"   // Noctalia v4; na v5 veja a tabela abaixo
 
 output "DP-1" {
     mode "2560x1440@165"
@@ -56,15 +56,21 @@ versões: confira a wiki do niri da versão instalada (`niri --version`).
 
 ## Noctalia
 
-- Roda sobre Quickshell (`qs`). As configurações ficam na interface do próprio shell e em `~/.config/noctalia/`; comandos IPC (lançador, painel, bloqueio) são chamados com `qs -c noctalia-shell ipc call ...`.
-- Os nomes exatos de alvo IPC e de pasta podem mudar entre versões: confirme no README/doc da versão instalada antes de criar atalho.
-- Se o shell sumir: rode o comando do `spawn-at-startup` num terminal para ver o erro de QML.
+O comando muda conforme a versão. Descubra qual está instalada antes de criar atalho:
+
+| Versão | Abrir o lançador | Listar comandos |
+|--------|------------------|-----------------|
+| v4 / legado (Quickshell) | `qs -c noctalia-shell ipc call launcher toggle` | `qs -c noctalia-shell ipc show` |
+| v5 | `noctalia msg panel-toggle launcher` | ver https://docs.noctalia.dev/v5/ipc/ |
+
+- Em pacote que instala o binário `noctalia-shell`, ele substitui `qs -c noctalia-shell` (`noctalia-shell ipc call launcher toggle`).
+- Se o shell sumir: rode o comando do `spawn-at-startup` num terminal para ver o erro.
 
 ## Problemas comuns
 
 | Sintoma | Causa provável | Correção |
 |---------|----------------|----------|
-| Compartilhar tela não funciona | portal errado | `xdg-desktop-portal-gnome` (o niri usa a interface do GNOME para screencast) + `xdg-desktop-portal-gtk` |
+| Compartilhar tela não funciona | portal errado | `xdg-desktop-portal-gnome` (exigido para screencast) + `xdg-desktop-portal-gtk`; se o `-wlr` também estiver instalado sem `niri-portals.conf`, um atrapalha o outro |
 | App X11 não abre | niri não tem Xwayland embutido | `xwayland-satellite` (niri 25.08+ integra automaticamente se instalado) |
 | Atalho não responde | erro no config.kdl | `niri validate` |
 | Tela preta após update da NVIDIA | módulo não reconstruído | boot no outro kernel, reinstale `-headers` e driver |
