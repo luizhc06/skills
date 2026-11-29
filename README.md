@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#instalar"><img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white"></a>
   <a href="chatgpt/instrucoes-chatgpt.md"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTZ2MTFIOWwtNSA0eiIvPjxwYXRoIGQ9Ik04IDEwaDhNOCAxM2g1Ii8%2BPC9zdmc%2B&logoColor=white"></a>
-  <a href="chatgpt/instrucoes-chatgpt.md#3-codex-cli-ide-app"><img alt="Codex" src="https://img.shields.io/badge/Codex-111111?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNNyA5bDMgMy0zIDNNMTMgMTVoNCIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
+  <a href="chatgpt/instrucoes-chatgpt.md#3-codex-cli-ide-app"><img alt="Codex" src="https://img.shields.io/badge/Codex-4B5563?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNNyA5bDMgMy0zIDNNMTMgMTVoNCIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
   <a href="https://agentskills.io/specification"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-7224FB?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDNoOGw0IDR2MTRINnoiLz48cGF0aCBkPSJNOSAxMmg2TTkgMTZoNiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
 </p>
 <p align="center">
@@ -35,39 +35,28 @@ auditado: origem, licença, scripts e instruções ([SEGURANCA.md](SEGURANCA.md)
 
 ## Instalar
 
-<table>
-<tr><th width="33%">Claude Code (plugin)</th><th width="33%">Codex</th><th width="33%">ChatGPT</th></tr>
-<tr valign="top">
-<td>
+**Claude Code** (plugin):
 
 ```
 /plugin marketplace add luizhc06/skills
 /plugin install infra@luizhc06-skills
 ```
 
-Troque `infra` pela área: `escrita`, `git-github`, `web`, `laravel-fiscal`, `mobile`, `python-bots`, `infra`, `linux`, `obsidian`.
+Troque `infra` pela área: `escrita`, `git-github`, `web`, `laravel-fiscal`,
+`mobile`, `python-bots`, `infra`, `linux`, `obsidian`. Testado: os 9 plugins
+instalam e as 24 skills aparecem (`claude plugin details <área>@luizhc06-skills`).
 
-</td>
-<td>
+**Codex** (Linux/macOS; no Windows veja o [passo a passo](chatgpt/instrucoes-chatgpt.md#3-codex-cli-ide-app)):
 
 ```bash
 git clone https://github.com/luizhc06/skills ~/skills
 mkdir -p ~/.agents/skills
-for d in ~/skills/*/skills/*/; do
-  ln -sfn "$d" ~/.agents/skills/$(basename "$d")
-done
+for d in ~/skills/*/skills/*/; do ln -sfn "$d" ~/.agents/skills/$(basename "$d"); done
 ```
 
-No Windows, veja o [passo a passo](chatgpt/instrucoes-chatgpt.md#3-codex-cli-ide-app).
-
-</td>
-<td>
-
-Cole o [`AGENTS.md`](chatgpt/AGENTS.md) nas instruções personalizadas e suba os `SKILL.md` da área como arquivos do projeto ou do GPT. [Passo a passo](chatgpt/instrucoes-chatgpt.md).
-
-</td>
-</tr>
-</table>
+**ChatGPT**: cole o [`AGENTS.md`](chatgpt/AGENTS.md) nas instruções personalizadas e
+suba os `SKILL.md` da área como arquivos do projeto ou do GPT
+([passo a passo](chatgpt/instrucoes-chatgpt.md)).
 
 Sem plugin, no Claude Code: o mesmo `for` acima trocando `~/.agents/skills` por
 `~/.claude/skills`. As regras de [`chatgpt/AGENTS.md`](chatgpt/AGENTS.md)
@@ -199,7 +188,7 @@ claude plugin validate .               # valida o marketplace
 <!-- Badges: troque cor ou logo aqui. -->
 [b-claude]: https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white
 [b-chatgpt]: https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00IDVoMTZ2MTFIOWwtNSA0eiIvPjxwYXRoIGQ9Ik04IDEwaDhNOCAxM2g1Ii8%2BPC9zdmc%2B&logoColor=white
-[b-codex]: https://img.shields.io/badge/Codex-111111?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNNyA5bDMgMy0zIDNNMTMgMTVoNCIvPjwvc3ZnPg%3D%3D&logoColor=white
+[b-codex]: https://img.shields.io/badge/Codex-4B5563?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjMiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJNNyA5bDMgMy0zIDNNMTMgMTVoNCIvPjwvc3ZnPg%3D%3D&logoColor=white
 [b-agentskills]: https://img.shields.io/badge/Agent%20Skills-7224FB?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDNoOGw0IDR2MTRINnoiLz48cGF0aCBkPSJNOSAxMmg2TTkgMTZoNiIvPjwvc3ZnPg%3D%3D&logoColor=white
 [b-total]: https://img.shields.io/badge/skills-24-7224FB?style=for-the-badge&labelColor=030308
 [b-auditado]: https://img.shields.io/badge/seguran%C3%A7a-auditado-D075EF?style=for-the-badge&labelColor=030308
@@ -225,7 +214,7 @@ claude plugin validate .               # valida o marketplace
 [b-grafana]: https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white
 [b-unifi]: https://img.shields.io/badge/UniFi-0559C9?style=for-the-badge&logo=ubiquiti&logoColor=white
 [b-proxmox]: https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white
-[b-pfsense]: https://img.shields.io/badge/pfSense-212121?style=for-the-badge&logo=pfsense&logoColor=white
+[b-pfsense]: https://img.shields.io/badge/pfSense-4B5563?style=for-the-badge&logo=pfsense&logoColor=white
 [b-fortinet]: https://img.shields.io/badge/FortiGate-EE3124?style=for-the-badge&logo=fortinet&logoColor=white
 [b-openvpn]: https://img.shields.io/badge/OpenVPN-EA7E20?style=for-the-badge&logo=openvpn&logoColor=white
 [b-asterisk]: https://img.shields.io/badge/Asterisk-F68F1E?style=for-the-badge&logo=asterisk&logoColor=white
