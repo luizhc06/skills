@@ -23,7 +23,7 @@ Para cada fonte, no commit indicado:
 
 | Fonte | Commit | Scripts | Resultado |
 |-------|--------|---------|-----------|
-| Skills próprias | este repo | nenhum | ✅ Sem script. Mandam não lidar com segredo, confirmar ação destrutiva e não abrir firewall. Revisadas também contra a documentação oficial (ver abaixo). |
+| Skills próprias | este repo | nenhum | ✅ Sem script. Mandam não lidar com segredo, confirmar ação destrutiva e não abrir firewall. Revisadas contra a documentação oficial ou testadas rodando (ver abaixo). |
 | openai/skills: gh-address-comments, gh-fix-ci | 49f948f | 2 em Python | ✅ Só leitura pelo `gh` (comentários, checks, logs do Actions). Sem `shell=True`, sem rede fora do GitHub. Comentários e logs de PR são texto de terceiros: a skill pede para você escolher o que aplicar. ⚠️ O texto pede "permissões elevadas" e escopo `workflow` para o Codex; para ler PR basta o escopo `repo`. |
 | flutter/agent-plugins (5 skills) | ff6d472 | nenhum | ✅ Só instruções. |
 | obsidianmd/obsidian-skills (5 skills) | 9c9560a | nenhum | ✅ Só instruções. `defuddle` sugere `npm install -g defuddle`: o pacote é do próprio autor (kepano), MIT. ⚠️ `obsidian eval` roda JavaScript dentro do seu Obsidian; use só com código que você leu. Cuidado: o pacote npm `obsidian-cli` é de outra pessoa e **não** é o CLI oficial (o oficial vem com o app). |
@@ -43,6 +43,24 @@ Nenhum caractere invisível, nenhum comentário escondido com ordem, nenhum hook
 | SSL-VPN em modo túnel removida no FortiOS 7.6.3 | [Fortinet](https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/140089) |
 | Cron do GLPI por `front/cron.php` | [GLPI](https://help.glpi-project.org/documentation/modules/configuration/crontasks) |
 
+### Testado rodando
+
+As skills de desenvolvimento e de design trazem comando e código. Cada trecho
+foi executado antes de entrar (29/11/2026):
+
+| Skill | O que rodou | Onde |
+|-------|-------------|------|
+| banco-mudanca-segura | `ADD COLUMN` com `ALGORITHM=INSTANT` (com e sem `AFTER`), `ADD INDEX` com `INPLACE, LOCK=NONE`, recusa com erro 1846 ao trocar tipo de coluna, `lock_wait_timeout` desistindo em 2 s (erro 1205) com outra conexão em transação, contagem, cópia com `INSERT ... SELECT ... FOR UPDATE` dentro da transação e `UPDATE` em lote conferidos por `ROW_COUNT()`, `INSERT` quebrando com erro 1364 em coluna `NOT NULL` sem `DEFAULT` | MariaDB 11.4.13, instância descartável |
+| datas-e-fuso | conversões em PHP 8.4 e Node 24, offsets de São Paulo (2018 e 2026), Manaus, Cuiabá, Rio Branco e Noronha, `DATETIME` sem conversão e `TIMESTAMP` convertendo pelo `time_zone` da sessão, `CONVERT_TZ` por nome devolvendo `NULL` sem as tabelas de fuso, literal com offset recusado em `DATETIME` (erro 1292), conserto a partir da cópia afetando 0 linhas na segunda vez | PHP, Node e MariaDB locais |
+| conferir-tela-headless | foto em 1280x720, em 375x812 com densidade 2 (saiu 750x1624) e em 1280x4000, `--dump-dom` com e sem `--virtual-time-budget`, largura inesperada sem `--window-size` | Chrome no Windows, Git Bash |
+| graficos-dados | o SVG de barra cheia e hachurada renderizado e conferido na imagem; `number_format` e `Intl.NumberFormat` | Chrome sem janela, PHP, Node |
+| ascii-canvas | o atlas de glifos e o trecho de medição executados numa página de teste; os tempos citados (115,7 ms para 3,5 ms por chamada da função de desenho) foram medidos num site real | Chrome sem janela |
+
+Não testado: o SQL em MySQL (só em MariaDB; a conversão de literal com offset no MySQL 8.0.19 vem da [documentação](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-literals.html)), os comandos de foto em Linux e
+macOS, e o trecho de migration do Laravel (`migrate --pretend` não foi rodado).
+`interface-enxuta` e `orquestrar-agentes` são método, sem comando para rodar; os
+números de contraste vêm da [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (critérios 1.4.3 e 1.4.11).
+
 Corrigido na auditoria: a referência do pfSense sugeria `enableallowallwan`
 para recuperar acesso (libera a WAN inteira). Saiu.
 
@@ -54,6 +72,10 @@ atualizar, confira o que mudou (ver "Fixar versão").
 | Fonte | Licença | Commit auditado | Para quê | Resultado |
 |-------|---------|-----------------|----------|-----------|
 | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 por skill | e4bb5d9 | docx, xlsx, pptx, pdf, frontend-design, mcp-builder, webapp-testing, skill-creator | ✅ Oficial. Scripts locais de documento, sem hook, sem rede. |
+| ↳ design: `frontend-design`, `canvas-design`, `theme-factory`, `brand-guidelines` | Apache-2.0 (fontes do `canvas-design` em OFL) | e4bb5d9 | direção visual de interface, pôster e peça estática, temas prontos | ✅ Só texto, 54 fontes `.ttf` e um PDF de vitrine. Sem script, sem rede. `brand-guidelines` é a marca da Anthropic: serve de modelo, não de identidade sua. |
+| ↳ `algorithmic-art` | Apache-2.0 | e4bb5d9 | arte generativa com p5.js | ⚠️ Seguro. O HTML gerado carrega o p5.js 1.7.0 do cdnjs e fontes do Google Fonts ao abrir, sem verificação de integridade (SRI). |
+| ↳ `web-artifacts-builder` | Apache-2.0 | e4bb5d9 | montar página React num arquivo só | ⚠️ `init-artifact.sh` roda `npm install -g pnpm`, `pnpm create vite` e dezenas de pacotes sem versão fixa nem lockfile, e extrai um `.tar.gz` de componentes (46 arquivos `.tsx`/`.ts`, lidos por busca de padrão, sem achado). Rode numa pasta descartável. |
+| ↳ `webapp-testing` | Apache-2.0 | e4bb5d9 | testar app local com Playwright | ⚠️ `with_server.py` usa `shell=True` com o comando que o agente passar, e o `SKILL.md` manda não ler o script antes de rodar. Lemos: ele roda `--server` pelo shell, espera a porta em `localhost` e então roda o comando depois de `--`, com as permissões do processo. A checagem de porta não limita arquivo nem rede: revise os dois comandos antes. Os exemplos gravam em `/mnt/user-data/outputs/`, que não existe fora do Claude.ai. |
 | [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 | (vem no Claude Code) | feature-dev, code-simplifier, claude-security | ✅ Oficial. |
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | 22f0b46 | TDD, debug sistemático, planos, revisão | ✅ Um hook ao abrir sessão que só injeta texto. Sem rede. |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | bbadaa6 | `grill-me` (te entrevista antes de planejar), `tdd`, `diagnosing-bugs` | ✅ Só instruções e scripts pequenos. |
