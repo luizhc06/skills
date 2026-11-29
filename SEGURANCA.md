@@ -100,7 +100,7 @@ mudar o repo amanhã, você recebe a mudança sem revisão. Para o que importa:
 - [ ] Licença que permite redistribuir (MIT, Apache-2.0, BSD). Sem licença: só recomendar, nunca copiar.
 - [ ] Todo script lido. Nenhum `curl | sh`, `eval` de texto baixado, leitura de `~/.ssh`/`.env`/cookies, envio de variável de ambiente.
 - [ ] Sem hook, ou hook lido e entendido.
-- [ ] Sem caractere invisível: `node -e` com a regex `[​-‏‪-‮⁠-⁤﻿]`.
+- [ ] Sem caractere invisível (largura zero U+200B a U+200F, bidi U+202A a U+202E, U+2060 a U+2064, BOM U+FEFF, tags U+E0000 a U+E007F). O script `scripts/checar-invisiveis.mjs` faz essa busca.
 - [ ] Nenhuma instrução para desligar sandbox, liberar firewall, pular confirmação ou mandar dado para fora.
 - [ ] O que a skill ensina confere com a documentação oficial.
 - [ ] Commit registrado na tabela.
